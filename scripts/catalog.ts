@@ -33,7 +33,7 @@ export interface CatalogProduct {
 export const PRODUCTS: CatalogProduct[] = [
   {
     name: "Women’s Heavyweight Tee", slug: "womens-heavyweight-tee", category: "women", price: 48,
-    colors: ["White", "Black", "Oat"], sizes: TOPS,
+    colors: ["White", "Black"], sizes: TOPS,
     description: "Heavyweight cotton. Boxy fit. Holds its shape wash after wash.",
     fabric: "100% organic cotton jersey, 260 gsm.", fit: "Boxy, slightly cropped. Take your usual size.",
     care: "Machine wash cold. Tumble dry low.",
@@ -47,7 +47,7 @@ export const PRODUCTS: CatalogProduct[] = [
   },
   {
     name: "Women’s Poplin Shirt", slug: "womens-poplin-shirt", category: "women", price: 98,
-    colors: ["White", "Pale Blue"], sizes: TOPS,
+    colors: ["White"], sizes: TOPS,
     description: "Crisp cotton poplin. Relaxed through the body with a dropped shoulder.",
     fabric: "100% cotton poplin.", fit: "Relaxed. Take your usual size.",
     care: "Machine wash cold. Hang dry and press warm.",
@@ -103,7 +103,7 @@ export const PRODUCTS: CatalogProduct[] = [
   },
   {
     name: "Long-Sleeve Henley", slug: "long-sleeve-henley", category: "men", price: 68,
-    colors: ["Oat", "Navy"], sizes: TOPS,
+    colors: ["Oat"], sizes: TOPS,
     description: "Three-button placket. Soft waffle knit.",
     fabric: "100% cotton waffle.", fit: "Regular. Take your usual size.",
     care: "Machine wash cold. Tumble dry low.",
@@ -131,7 +131,7 @@ export const PRODUCTS: CatalogProduct[] = [
   },
   {
     name: "Relaxed Chino", slug: "relaxed-chino", category: "men", price: 108,
-    colors: ["Sand", "Olive"], sizes: MENS_WAIST,
+    colors: ["Sand"], sizes: MENS_WAIST,
     description: "Garment-dyed twill. Relaxed through the thigh, tapered below the knee. 32-inch inseam.",
     fabric: "98% cotton, 2% elastane twill.", fit: "Relaxed taper. True to size.",
     care: "Machine wash cold. Hang dry.",
@@ -201,7 +201,7 @@ export const PRODUCTS: CatalogProduct[] = [
   },
   {
     name: "Canvas Weekender", slug: "canvas-weekender", category: "accessories", price: 138,
-    colors: ["Natural", "Olive"], sizes: ONE_SIZE,
+    colors: ["Olive"], sizes: ONE_SIZE,
     description: "Two nights of clothes. Leather handles and a detachable strap.",
     fabric: "Waxed cotton canvas, leather trim.", fit: "20 in W × 12 in H × 9 in D.",
     care: "Spot clean. Re-wax yearly.",
@@ -251,7 +251,6 @@ export const DISCOUNT_CODES = [
 
 export const STOCK_OVERRIDES: Record<string, number> = {
   "womens-heavyweight-tee|Black|S": 0,
-  "womens-heavyweight-tee|Oat|XS": 0,
   "leather-low-sneaker|White|M 9": 0,
   "mens-merino-crew|Navy|M": 2,
   "womens-heavyweight-tee|White|M": 3,
