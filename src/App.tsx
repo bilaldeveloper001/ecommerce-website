@@ -4,6 +4,7 @@ import CartPage from "./pages/Cart";
 import Home from "./pages/Home";
 import InfoPage from "./pages/Info";
 import NotFound from "./pages/NotFound";
+import OrderSuccess from "./pages/OrderSuccess";
 import ProductPage from "./pages/Product";
 import { ShopPage } from "./pages/Shop";
 
@@ -16,6 +17,7 @@ export default function App() {
         <Route path="search" element={<ShopPage mode="search" />} />
         <Route path="product/:slug" element={<ProductPage />} />
         <Route path="cart" element={<CartPage />} />
+        <Route path="order/success" element={<OrderSuccess />} />
         <Route path="info/:page" element={<InfoPage />} />
         <Route path="*" element={<NotFound />} />
       </Route>

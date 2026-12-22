@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import type { CartQuote } from "../shared/types";
-import { api } from "./lib";
+import { api, ApiError } from "./lib";
 
 export interface CartItem {
   variant_id: string;
@@ -35,6 +35,9 @@ interface CartContextValue {
   setCode: (code: string | null) => void;
   clear: () => void;
   refresh: () => void;
+  checkingOut: boolean;
+  checkoutError: string | null;
+  checkout: () => Promise<void>;
 }
 
 const CartContext = createContext<CartContextValue | null>(null);
@@ -50,6 +53,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [error, setError] = useState<string | null>(null);
   const [panelOpen, setPanelOpen] = useState(false);
   const [tick, setTick] = useState(0);
+  const [checkingOut, setCheckingOut] = useState(false);
+  const [checkoutError, setCheckoutError] = useState<string | null>(null);
   const requestId = useRef(0);
 
   useEffect(() => {
@@ -110,6 +115,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
           : [...cur, { variant_id: variantId, quantity: 1 }],
       );
       setPanelOpen(true);
+      setCheckoutError(null);
       return null;
     },
     [items],
@@ -139,6 +145,20 @@ export function CartProvider({ children }: { children: ReactNode }) {
       setCodeState(null);
     },
     refresh: () => setTick((t) => t + 1),
+    checkingOut,
+    checkoutError,
+    checkout: async () => {
+      setCheckingOut(true);
+      setCheckoutError(null);
+      try {
+        const { url } = await api<{ url: string }>("/checkout", { method: "POST", body: JSON.stringify({ items, code }) });
+        window.location.assign(url);
+      } catch (e) {
+        setCheckoutError((e as Error).message);
+        if (e instanceof ApiError && e.status === 409) setTick((t) => t + 1);
+        setCheckingOut(false);
+      }
+    },
   };
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

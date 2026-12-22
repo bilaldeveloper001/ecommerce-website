@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useCart } from "../cart";
-import { CartLines, CartNotices, FreeShippingNote } from "../components/CartParts";
+import { CartLines, CartNotices, CheckoutButton, FreeShippingNote } from "../components/CartParts";
 import { formatPrice, useMeta } from "../lib";
 
 export default function CartPage() {
@@ -9,6 +9,8 @@ export default function CartPage() {
   const cart = useCart();
   const q = cart.quote;
   const [codeInput, setCodeInput] = useState("");
+  const [params] = useSearchParams();
+  const cancelled = params.get("checkout") === "cancelled";
 
   function applyCode(e: FormEvent) {
     e.preventDefault();
@@ -18,6 +20,11 @@ export default function CartPage() {
   return (
     <div className="mx-auto max-w-page px-4 pt-8 md:px-8 md:pt-12">
       <h1 className="text-[32px] font-medium leading-tight tracking-tight md:text-[48px]">Cart</h1>
+      {cancelled && cart.items.length > 0 && (
+        <p role="status" className="mt-4 border border-line bg-linen p-3">
+          Payment cancelled. Nothing was charged, and your cart is still here.
+        </p>
+      )}
 
       {cart.items.length === 0 ? (
         <div className="mt-8 border border-line p-8 text-center">
@@ -131,6 +138,9 @@ export default function CartPage() {
               <FreeShippingNote quote={q} />
             </div>
             <p className="mt-2 text-sm text-taupe">Express shipping ($18) can be chosen at checkout.</p>
+            <div className="mt-6">
+              <CheckoutButton quote={q} />
+            </div>
           </section>
         </div>
       )}

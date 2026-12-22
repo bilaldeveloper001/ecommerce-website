@@ -94,3 +94,27 @@ export function CartNotices({ quote }: { quote: CartQuote }) {
     </div>
   );
 }
+
+export function CheckoutButton({ quote }: { quote: CartQuote }) {
+  const cart = useCart();
+  const hasSoldOut = quote.lines.some((l) => l.stock === 0);
+  return (
+    <div>
+      <button
+        type="button"
+        onClick={cart.checkout}
+        disabled={cart.checkingOut || cart.loading || hasSoldOut}
+        className="w-full rounded-sm bg-charcoal px-5 py-3 font-medium text-canvas hover:bg-charcoal/90 disabled:cursor-not-allowed disabled:bg-linen disabled:text-taupe"
+      >
+        {cart.checkingOut ? "Opening secure checkout…" : "Checkout"}
+      </button>
+      {hasSoldOut && <p className="mt-2 text-sm text-rust">Remove sold-out items to check out.</p>}
+      {cart.checkoutError && (
+        <p role="alert" className="mt-2 text-sm text-rust">
+          {cart.checkoutError}
+        </p>
+      )}
+      <p className="mt-2 text-xs text-taupe">No account needed. Pay with test card 4242 4242 4242 4242.</p>
+    </div>
+  );
+}

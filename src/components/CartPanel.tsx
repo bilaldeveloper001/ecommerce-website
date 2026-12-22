@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useCart } from "../cart";
 import { formatPrice } from "../lib";
-import { CartLines, CartNotices, FreeShippingNote } from "./CartParts";
+import { CartLines, CartNotices, CheckoutButton, FreeShippingNote } from "./CartParts";
 import { CloseIcon } from "./Icons";
 import { useDialog } from "./useDialog";
 
@@ -65,10 +65,11 @@ export function CartPanel() {
             <Link
               to="/cart"
               onClick={cart.closePanel}
-              className="block rounded-sm bg-charcoal px-5 py-3 text-center font-medium text-canvas hover:bg-charcoal/90"
+              className="block rounded-sm border border-charcoal px-5 py-2.5 text-center font-medium"
             >
               View cart
             </Link>
+            <CheckoutButton quote={q} />
           </div>
         )}
       </div>

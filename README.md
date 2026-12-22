@@ -4,7 +4,7 @@ Demo store for premium basics. React + Vite + TypeScript + Tailwind, Express API
 
 ## Setup
 
-1. Create a Supabase project. In the SQL editor, run `supabase/schema.sql`.
+1. Create a Supabase project. In the SQL editor, run `supabase/schema.sql`, then `supabase/002_checkout.sql`.
 2. Copy `.env.example` to `.env` and fill in the values (Supabase → Project Settings → API Keys).
 3. `npm install`
 4. `npm run seed` loads the 30 products, their variants and the discount codes. Running it again resets stock.

@@ -66,3 +66,32 @@ export interface CartQuote {
   item_count: number;
   notices: string[];
 }
+
+export type OrderStatus = "pending" | "paid" | "shipped" | "delivered" | "refunded" | "cancelled" | "needs_review";
+
+export interface OrderItem {
+  id: string;
+  product_name: string;
+  color: string;
+  size: string;
+  unit_price_cents: number;
+  quantity: number;
+  product: { slug: string } | null;
+}
+
+export interface Order {
+  id: string;
+  number: string;
+  status: OrderStatus;
+  email: string | null;
+  subtotal_cents: number;
+  discount_cents: number;
+  shipping_cents: number;
+  tax_cents: number;
+  total_cents: number;
+  shipping_address: { name?: string; line1?: string; line2?: string | null; city?: string; state?: string; postal_code?: string } | null;
+  shipping_method: string | null;
+  created_at: string;
+  paid_at: string | null;
+  items: OrderItem[];
+}
