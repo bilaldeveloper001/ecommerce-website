@@ -12,7 +12,7 @@ export const ORDER_SELECT = `
 `;
 
 ordersRouter.get("/by-session/:id", async (req, res) => {
-  const id = z.string().regex(/^cs_test_[A-Za-z0-9]{10,200}$/).parse(req.params.id);
+  const id = z.string().regex(/^(cs_test_[A-Za-z0-9]{10,200}|demo_[a-f0-9]{48})$/).parse(req.params.id);
   const { data, error } = await db().from("orders").select(ORDER_SELECT).eq("stripe_session_id", id).maybeSingle();
   if (error) throw error;
   if (!data) throw new HttpError(404, "Order not found.");

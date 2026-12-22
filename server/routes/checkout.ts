@@ -1,9 +1,10 @@
+import { randomBytes } from "node:crypto";
 import { Router } from "express";
 import { z } from "zod";
 import { db } from "../db.js";
 import { HttpError } from "../errors.js";
 import { EXPRESS_SHIPPING_CENTS, quoteCart, shippingFor } from "../pricing.js";
-import { appUrl, stripe } from "../stripe.js";
+import { appUrl, paymentMode, stripe } from "../stripe.js";
 import { CartItems } from "./cart.js";
 
 export const checkoutRouter = Router();
@@ -15,8 +16,9 @@ const CheckoutBody = z.object({
 
 checkoutRouter.post("/", async (req, res) => {
   const body = CheckoutBody.parse(req.body);
-  const s = stripe();
-  const base = appUrl();
+  const demo = paymentMode() === "demo";
+  const s = demo ? null : stripe();
+  const base = demo ? "" : appUrl();
 
   const { quote, discountId } = await quoteCart(body.items, body.code);
   const requested = new Map<string, number>();
@@ -62,6 +64,14 @@ checkoutRouter.post("/", async (req, res) => {
       })),
     );
   if (itemsError) throw itemsError;
+
+  if (!s) {
+    const sessionId = `demo_${randomBytes(24).toString("hex")}`;
+    const { error: updateError } = await db().from("orders").update({ stripe_session_id: sessionId }).eq("id", order.id);
+    if (updateError) throw updateError;
+    res.json({ url: `/checkout/demo?session=${sessionId}` });
+    return;
+  }
 
   try {
     const coupon =

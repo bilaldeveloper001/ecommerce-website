@@ -19,3 +19,7 @@ export function appUrl(): string {
   if (!url) throw new HttpError(503, "APP_URL is not configured.");
   return url.replace(/\/+$/, "");
 }
+
+export function paymentMode(): "stripe" | "demo" {
+  return process.env.STRIPE_SECRET_KEY ? "stripe" : "demo";
+}

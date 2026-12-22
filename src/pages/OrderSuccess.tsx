@@ -76,7 +76,7 @@ export default function OrderSuccess() {
           </h1>
           <p className="mt-4 text-taupe">
             {timedOut
-              ? "This is taking longer than usual. Your order will update once Stripe confirms the payment."
+              ? "This is taking longer than usual. Your order will update once the payment is confirmed."
               : "This usually takes a few seconds. Please keep this page open."}
           </p>
           {timedOut && (

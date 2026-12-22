@@ -106,7 +106,7 @@ export function CheckoutButton({ quote }: { quote: CartQuote }) {
         disabled={cart.checkingOut || cart.loading || hasSoldOut}
         className="w-full rounded-sm bg-charcoal px-5 py-3 font-medium text-canvas hover:bg-charcoal/90 disabled:cursor-not-allowed disabled:bg-linen disabled:text-taupe"
       >
-        {cart.checkingOut ? "Opening secure checkout…" : "Checkout"}
+        {cart.checkingOut ? "Opening checkout…" : "Checkout"}
       </button>
       {hasSoldOut && <p className="mt-2 text-sm text-rust">Remove sold-out items to check out.</p>}
       {cart.checkoutError && (

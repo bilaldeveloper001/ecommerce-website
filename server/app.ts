@@ -3,6 +3,7 @@ import { ZodError } from "zod";
 import { HttpError } from "./errors.js";
 import { cartRouter } from "./routes/cart.js";
 import { checkoutRouter } from "./routes/checkout.js";
+import { demoPayRouter } from "./routes/demoPay.js";
 import { ordersRouter } from "./routes/orders.js";
 import { productsRouter } from "./routes/products.js";
 import { webhooksRouter } from "./routes/webhooks.js";
@@ -20,6 +21,7 @@ app.get("/api/health", (_req, res) => {
 
 app.use("/api/products", productsRouter);
 app.use("/api/cart", cartRouter);
+app.use("/api/checkout/demo", demoPayRouter);
 app.use("/api/checkout", checkoutRouter);
 app.use("/api/orders", ordersRouter);
 

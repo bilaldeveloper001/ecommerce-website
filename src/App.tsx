@@ -1,6 +1,7 @@
 import { Route, Routes } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import CartPage from "./pages/Cart";
+import DemoPay from "./pages/DemoPay";
 import Home from "./pages/Home";
 import InfoPage from "./pages/Info";
 import NotFound from "./pages/NotFound";
@@ -17,6 +18,7 @@ export default function App() {
         <Route path="search" element={<ShopPage mode="search" />} />
         <Route path="product/:slug" element={<ProductPage />} />
         <Route path="cart" element={<CartPage />} />
+        <Route path="checkout/demo" element={<DemoPay />} />
         <Route path="order/success" element={<OrderSuccess />} />
         <Route path="info/:page" element={<InfoPage />} />
         <Route path="*" element={<NotFound />} />
