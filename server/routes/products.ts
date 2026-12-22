@@ -46,6 +46,16 @@ async function loadActiveProducts(): Promise<Row[]> {
 
 const unique = <T>(xs: T[]) => [...new Set(xs)];
 
+const LETTER_SIZES = ["XS", "S", "M", "L", "XL"];
+function sizeRank(size: string): number {
+  const letter = LETTER_SIZES.indexOf(size);
+  if (letter >= 0) return letter;
+  if (/^\d+$/.test(size)) return 100 + Number(size);
+  const shoe = /^([WM]) (\d+)$/.exec(size);
+  if (shoe) return (shoe[1] === "W" ? 200 : 300) + Number(shoe[2]);
+  return 1000;
+}
+
 function colorsOf(r: Row) {
   return unique(r.variants.map((v) => v.color)).map((name) => {
     const img = r.images.find((i) => i.color === name);
@@ -122,7 +132,7 @@ productsRouter.get("/", async (req, res) => {
   const body: ProductListResponse = {
     products: sortRows(filtered, query.sort).map(toCard),
     facets: {
-      sizes: unique(scopedVariants.sort((a, b) => a.sort_order % 100 - b.sort_order % 100).map((v) => v.size)),
+      sizes: unique(scopedVariants.map((v) => v.size)).sort((a, b) => sizeRank(a) - sizeRank(b)),
       colors: unique(scopedVariants.map((v) => v.color)).sort(),
       min_price_cents: prices.length ? Math.min(...prices) : 0,
       max_price_cents: prices.length ? Math.max(...prices) : 0,

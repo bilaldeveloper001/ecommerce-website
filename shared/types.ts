@@ -38,3 +38,31 @@ export interface ProductDetail extends ProductCard {
   sizes: string[];
   variants: Variant[];
 }
+
+export interface CartLine {
+  variant_id: string;
+  product_id: string;
+  slug: string;
+  name: string;
+  color: string;
+  size: string;
+  image: string | null;
+  alt: string;
+  unit_price_cents: number;
+  quantity: number;
+  stock: number;
+  line_total_cents: number;
+}
+
+export interface CartQuote {
+  lines: CartLine[];
+  subtotal_cents: number;
+  discount_cents: number;
+  discount_code: string | null;
+  discount_error: string | null;
+  shipping_cents: number;
+  free_shipping_remaining_cents: number;
+  total_cents: number;
+  item_count: number;
+  notices: string[];
+}

@@ -1,6 +1,7 @@
 import express, { type ErrorRequestHandler } from "express";
 import { ZodError } from "zod";
 import { HttpError } from "./errors.js";
+import { cartRouter } from "./routes/cart.js";
 import { productsRouter } from "./routes/products.js";
 
 export const app = express();
@@ -13,6 +14,7 @@ app.get("/api/health", (_req, res) => {
 });
 
 app.use("/api/products", productsRouter);
+app.use("/api/cart", cartRouter);
 
 app.use("/api", (_req, res) => {
   res.status(404).json({ error: "Not found." });
